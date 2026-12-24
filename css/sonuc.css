@@ -1,0 +1,179 @@
+/* PROMPT-08: maç sonu ekranı, MVP kartı ve maç geçmişi
+   Palet: lacivert #081321 · antrasit #121820 · kırık beyaz #F4F1E8 · turkuaz #24D6C7 (sen) · turuncu #FF6B24 (rakip)
+   Tablolar kendi kutusunda yatay kayar (oyuncu adı sütunu yapışkan); sayfa yatay taşmaz. */
+
+/* --- Kart --- */
+.sonuc-kart { min-width: 0; }
+.sonuc-kart.ayrintili { width: min(1120px, 100%); }
+.sonuc-detay { grid-template-columns: minmax(0, 1fr); }
+.sonuc-detay > * { min-width: 0; }
+
+/* --- Tabela: iki takım, amblem ve skor --- */
+.sonuc-skor { margin: 10px 0 0; font-size: inherit; }
+.sonuc-tabela { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.sonuc-takim { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sonuc-takim.rakip { flex-direction: row-reverse; text-align: right; }
+.sonuc-takim .amblem { width: 64px; height: 64px; flex: none; display: block; }
+.sonuc-takim-metin { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
+.sonuc-takim-ad { font-family: var(--dar); font-weight: 800; font-size: clamp(20px, 2.2vw, 28px); text-transform: uppercase; overflow-wrap: anywhere; }
+.sonuc-taraf { margin-top: 4px; font-family: var(--dar); font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+.sonuc-takim.benim .sonuc-taraf { color: var(--turkuaz); }
+.sonuc-takim.rakip .sonuc-taraf { color: var(--turuncu); }
+.sonuc-skorlar { display: flex; align-items: baseline; font-family: var(--dar); font-weight: 800; font-size: clamp(48px, 6vw, 76px); line-height: 1; font-variant-numeric: tabular-nums; }
+.sonuc-skorlar .ayrac { color: var(--krem-soluk); padding: 0 10px; }
+.sonuc-sayi { color: var(--krem-soluk); }
+.sonuc-sayi.kazanan { color: var(--krem); }
+.sonuc-bilgi { margin: 10px 0 0; font-size: 15px; color: var(--krem-soluk); font-variant-numeric: tabular-nums; }
+.sonuc-bilgi:empty { display: none; }
+.sonuc-kart .sonuc-cumle { margin-top: 8px; }
+
+/* --- Bölüm başlıkları --- */
+.sonuc-bolum { display: flex; flex-direction: column; gap: 8px; }
+.sonuc-bolum-baslik { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--dar); font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; }
+.sonuc-bolum-baslik .amblem { width: 30px; height: 30px; flex: none; display: block; }
+.tablo-baslik.benim { color: var(--turkuaz); }
+.tablo-baslik.rakip { color: var(--turuncu); }
+.tablo-taraf { color: var(--krem-soluk); font-size: 15px; letter-spacing: 0.06em; }
+.sonuc-dipnot { margin: 0; font-size: 13px; color: var(--krem-soluk); line-height: 1.4; }
+
+/* --- Maçın oyuncusu --- */
+.mvp-kart {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 18px; border-radius: 14px;
+  background: linear-gradient(110deg, rgba(36, 214, 199, 0.16), rgba(18, 24, 32, 0.92) 55%); border: 1.5px solid rgba(36, 214, 199, 0.5);
+}
+.mvp-kart.rakip { background: linear-gradient(110deg, rgba(255, 107, 36, 0.16), rgba(18, 24, 32, 0.92) 55%); border-color: rgba(255, 107, 36, 0.5); }
+.mvp-forma { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); }
+.mvp-govde { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mvp-kart .mvp-etiket { margin: 0; font-family: var(--dar); font-weight: 800; font-size: 15px; letter-spacing: 0.14em; color: var(--turkuaz); text-transform: uppercase; }
+.mvp-kart.rakip .mvp-etiket { color: var(--turuncu); }
+.mvp-kart .mvp-ad { margin: 0; font-family: var(--dar); font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.mvp-takim { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; font-size: 15px; color: var(--krem-soluk); }
+.mvp-takim .amblem { width: 24px; height: 24px; flex: none; display: block; }
+.mvp-no { font-variant-numeric: tabular-nums; }
+.mvp-degerler { margin: 8px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.mvp-degerler > div { padding: 6px 8px; border-radius: 8px; background: rgba(8, 19, 33, 0.7); text-align: center; }
+.mvp-degerler dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--krem-soluk); }
+.mvp-degerler dd { margin: 0; font-family: var(--dar); font-weight: 800; font-size: 28px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mvp-aciklama { margin: 2px 0 0; font-size: 13px; color: var(--krem-soluk); font-variant-numeric: tabular-nums; }
+
+/* --- Takım karşılaştırması --- */
+.kars-tablo { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.kars-tablo th, .kars-tablo td { padding: 6px 8px; border-bottom: 1px solid rgba(244, 241, 232, 0.1); vertical-align: middle; }
+.kars-tablo thead th { font-family: var(--dar); font-weight: 800; font-size: 16px; text-transform: uppercase; overflow-wrap: anywhere; }
+.kars-tablo .sol { width: 40%; text-align: left; }
+.kars-tablo .sag { width: 40%; text-align: right; }
+.kars-tablo .orta { width: 20%; text-align: center; font-size: 14px; font-weight: 600; color: var(--krem-soluk); }
+.kars-tablo thead .sol { color: var(--turkuaz); }
+.kars-tablo thead .sag { color: var(--turuncu); }
+.kars-deger { display: block; }
+.kars-deger b { font-family: var(--dar); font-weight: 800; font-size: 22px; }
+.kars-deger small { font-size: 13px; color: var(--krem-soluk); }
+.kars-cubuk { display: flex; height: 6px; margin-top: 3px; border-radius: 3px; background: rgba(244, 241, 232, 0.1); overflow: hidden; }
+.kars-cubuk i { display: block; width: var(--pay, 0%); border-radius: 3px; }
+.kars-tablo td.sol .kars-cubuk { justify-content: flex-end; }
+.kars-tablo td.sol .kars-cubuk i { background: var(--turkuaz); }
+.kars-tablo td.sag .kars-cubuk i { background: var(--turuncu); }
+
+/* --- Oyuncu tabloları --- */
+.sonuc-tablo-kap { position: relative; max-width: 100%; overflow-x: auto; border-radius: 12px; background: var(--antrasit, #121820); -webkit-overflow-scrolling: touch; }
+.sonuc-tablo-kap:focus-visible { outline: 3px solid var(--turkuaz); outline-offset: 2px; }
+.oyuncu-tablosu { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.oyuncu-tablosu th, .oyuncu-tablosu td { padding: 7px 9px; border-bottom: 1px solid rgba(244, 241, 232, 0.1); text-align: right; white-space: nowrap; }
+.oyuncu-tablosu thead th { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; color: var(--krem-soluk); }
+.oyuncu-tablosu .ad-sutun {
+  position: sticky; left: 0; z-index: 1; text-align: left; background: var(--antrasit, #121820);
+  box-shadow: 1px 0 0 rgba(244, 241, 232, 0.12);
+}
+.oyuncu-tablosu tbody th.ad-sutun { font-weight: 600; }
+.oyuncu-tablosu .no { display: inline-block; min-width: 2.1em; margin-right: 4px; color: var(--krem-soluk); font-variant-numeric: tabular-nums; }
+.oyuncu-tablosu .poz { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--krem-soluk); }
+.oyuncu-tablosu .ad-kisa { display: none; }
+.oyuncu-tablosu tr.yedek-ilk > * { border-top: 2px solid rgba(244, 241, 232, 0.28); }
+.oyuncu-tablosu tr.toplam > * { background: #19212B; font-weight: 600; border-bottom: 0; }
+.oyuncu-tablosu.benim tr.toplam th { color: var(--turkuaz); }
+.oyuncu-tablosu.rakip tr.toplam th { color: var(--turuncu); }
+.sonuc-oynamadi { margin: 0; font-size: 13.5px; color: var(--krem-soluk); }
+.sonuc-oynamadi .etiket { font-weight: 600; color: var(--krem); }
+
+/* --- Eylemler: kartın altında, uzun tablolarda yapışkan (Rövanş her an erişilebilir; PROMPT-08 §12 sırası) --- */
+.sonuc-kart .sonuc-eylemler {
+  position: sticky; bottom: 0; z-index: 2; margin: 16px -12px 0; padding: 12px 12px calc(12px + var(--guvenli-alt));
+  border-top: 1px solid rgba(244, 241, 232, 0.14); background: rgba(8, 19, 33, 0.97); border-radius: 0 0 12px 12px;
+}
+
+/* --- Dar ekran --- */
+@media (max-width: 700px) {
+  .sonuc-kart .sonuc-eylemler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px -8px 0; padding: 10px 8px calc(10px + var(--guvenli-alt)); }
+  .sonuc-kart .sonuc-eylemler .eylem { min-height: 44px; padding: 8px 10px; font-size: 16px; }
+  .sonuc-kart .sonuc-eylemler .eylem.birincil, .sonuc-kart .sonuc-eylemler .eylem:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sonuc-takim, .sonuc-takim.rakip { flex-direction: column; text-align: center; gap: 6px; }
+  .sonuc-takim .amblem { width: 46px; height: 46px; }
+  .sonuc-takim-ad { font-size: 17px; }
+  .sonuc-taraf { font-size: 12px; }
+  .sonuc-tabela { gap: 8px; }
+  .sonuc-skorlar { font-size: 46px; }
+  .sonuc-skorlar .ayrac { padding: 0 6px; }
+  .mvp-kart { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .mvp-degerler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mvp-degerler dd { font-size: 24px; }
+  .kars-tablo th, .kars-tablo td { padding: 6px 4px; }
+  .kars-tablo .sol, .kars-tablo .sag { width: 37%; }
+  .kars-tablo .orta { width: 26%; font-size: 13px; }
+  .kars-tablo thead th { font-size: 14px; }
+  .kars-deger b { font-size: 19px; }
+  .kars-deger small { display: block; font-size: 12px; }
+  .oyuncu-tablosu { font-size: 13.5px; }
+  .oyuncu-tablosu th, .oyuncu-tablosu td { padding: 7px 7px; }
+  .oyuncu-tablosu .ad-uzun {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .oyuncu-tablosu .ad-kisa { display: inline; }
+  .oyuncu-tablosu .poz { display: none; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .sonuc-takim .amblem { width: 42px; height: 42px; }
+  .sonuc-skorlar { font-size: 44px; }
+  .mvp-kart { grid-template-columns: 80px minmax(0, 1fr); padding: 10px 14px; }
+  .mvp-degerler dd { font-size: 22px; }
+}
+
+/* --- Maç geçmişi (Takımlar ekranı içinde) --- */
+.hm-gecmis-ac { margin-left: auto; }
+.mg-kok { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+.mg-geri { align-self: flex-start; }
+.mg-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mg-aciklama { margin: 0; font-size: 14px; color: var(--krem-soluk); }
+.mg-liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mg-kayit {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 14px 16px; border-radius: 12px;
+  background: var(--antrasit, #121820); border-left: 4px solid var(--turuncu);
+}
+.mg-kayit.galibiyet { border-left-color: var(--turkuaz); }
+.mg-bas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13.5px; color: var(--krem-soluk); }
+.mg-sonuc { font-family: var(--dar); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--turuncu); }
+.mg-kayit.galibiyet .mg-sonuc { color: var(--turkuaz); }
+.mg-mac { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; grid-column: 1 / -1; }
+.mg-takim { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mg-takim.rakip { flex-direction: row-reverse; text-align: right; }
+.mg-takim .amblem { width: 34px; height: 34px; flex: none; display: block; }
+.mg-takim-ad { font-family: var(--dar); font-weight: 800; font-size: 19px; text-transform: uppercase; line-height: 1.05; overflow-wrap: anywhere; }
+.mg-skor { font-family: var(--dar); font-weight: 800; font-size: 30px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mg-skor .ayrac { color: var(--krem-soluk); padding: 0 6px; }
+.mg-mvp { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.mg-mvp .etiket { font-weight: 600; color: var(--krem-soluk); }
+.mg-ist { grid-column: 1 / -1; width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.mg-ist th, .mg-ist td { padding: 4px 6px; border-top: 1px solid rgba(244, 241, 232, 0.1); text-align: center; }
+.mg-ist thead th { font-size: 12px; font-weight: 600; color: var(--krem-soluk); }
+.mg-ist tbody th { text-align: left; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 34%; }
+.mg-ist tbody tr.benim th { color: var(--turkuaz); }
+.mg-ist tbody tr.rakip th { color: var(--turuncu); }
+.mg-bos { margin: 0; padding: 22px 18px; border-radius: 12px; background: var(--antrasit, #121820); color: var(--krem-soluk); font-size: 15.5px; }
+@media (max-width: 700px) {
+  .mg-kayit { padding: 12px; }
+  .mg-takim, .mg-takim.rakip { flex-direction: column; text-align: center; gap: 4px; }
+  .mg-takim-ad { font-size: 16px; }
+  .mg-skor { font-size: 26px; }
+  .mg-ist { font-size: 12.5px; }
+  .mg-ist th, .mg-ist td { padding: 4px 3px; }
+}

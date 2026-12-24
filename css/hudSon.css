@@ -1,0 +1,157 @@
+/* PROMPT-09 §10–11: maç içi gösterge cilası (skor tabelası takım renkleri, son saniyeler, +2 / +3, şut geri
+   bildirimi, aktif oyuncu). Yalnız maç ekranı; menü ve sonuç ekranları başka dosyalardadır. */
+
+/* --- Skor tabelası: takım renk şeridi (Hızlı Maç) --- */
+.skor-bandi .takim.renkli { position: relative; }
+.skor-bandi .takim-ben.renkli { padding-left: 20px; }
+.skor-bandi .takim-rakip.renkli { padding-right: 20px; }
+.skor-bandi .takim.renkli::before {
+  content: ''; position: absolute; top: 8px; bottom: 10px; width: 6px; border-radius: 3px;
+  background: linear-gradient(var(--takim-ana) 0 60%, var(--takim-ikinci) 60% 100%);
+  box-shadow: 0 0 0 1px rgba(244, 241, 232, 0.4);
+}
+.skor-bandi .takim-ben.renkli::before { left: 8px; }
+.skor-bandi .takim-rakip.renkli::before { right: 8px; }
+/* Saat kutusu: metin uzunluğu değişince (1:25 → 4.7 → UZATMA) tabela kaymasın */
+.skor-bandi .saat-kutu { min-width: 108px; }
+.skor-bandi .oyun-saati { font-variant-numeric: tabular-nums; }
+
+/* --- Son 10 saniye: turuncu saat; son 5 saniyede onda birler ve daha sık nabız --- */
+.skor-bandi.son10 .saat-kutu { background: var(--turuncu); color: var(--lacivert); animation: saatNabiz 1s ease-in-out infinite; }
+.skor-bandi.son5 .saat-kutu { animation-duration: 0.5s; }
+.skor-bandi.uzatma .saat-kutu { background: var(--turuncu); color: var(--lacivert); }
+.skor-bandi.uzatma .oyun-saati { font-size: 24px; letter-spacing: 0.04em; }
+@keyframes saatNabiz {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(244, 241, 232, 0); }
+  50% { box-shadow: inset 0 0 0 4px rgba(244, 241, 232, 0.85); }
+}
+
+/* --- Basket sonrası +2 / +3: atan tarafın skorunun altında, mutlak konumlu (akışı itmez) --- */
+.hud-sayi {
+  position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 2px 10px 1px; border-radius: 6px;
+  transform: translate(-50%, 0); pointer-events: none; opacity: 0; visibility: hidden;
+  font-family: var(--dar); font-weight: 800; font-size: 24px; line-height: 1.05; font-variant-numeric: tabular-nums;
+  color: var(--lacivert); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.hud-sayi.ben { background: var(--turkuaz); }
+.hud-sayi.rakip { background: var(--turuncu); }
+.hud-sayi.uc { font-size: 28px; box-shadow: 0 0 0 2px var(--krem), 0 6px 16px rgba(0, 0, 0, 0.35); }
+.hud-sayi.goster { opacity: 1; visibility: visible; animation: sayiCik 1.5s ease-out both; }
+@keyframes sayiCik {
+  0% { opacity: 0; transform: translate(-50%, -8px) scale(0.8); }
+  14% { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
+  24% { transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 4px); }
+}
+.skor-bandi .takim.sayi-flas .takim-skor { animation: skorZipla 0.45s ease-out; }
+@keyframes skorZipla { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* --- Son anlar bandı (SON 10 SANİYE / UZATMA): oyunu durdurmaz, tıklamayı almaz --- */
+.son-an-bandi {
+  position: absolute; left: 50%; top: 0; z-index: 5; margin: 0; padding: 4px 16px 3px; border-radius: 999px;
+  transform: translateX(-50%); pointer-events: none; opacity: 0; visibility: hidden; white-space: nowrap;
+  font-family: var(--dar); font-weight: 800; font-size: 20px; letter-spacing: 0.16em; line-height: 1.1;
+  color: var(--turuncu); background: rgba(8, 19, 33, 0.9); border: 1.5px solid var(--turuncu);
+}
+.son-an-bandi.goster { opacity: 1; visibility: visible; animation: bantGir 2.2s ease-out both; }
+@keyframes bantGir {
+  0% { opacity: 0; transform: translateX(-50%) scaleX(0.7); }
+  10% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+body.sunum-acik .hud-sayi, body.sunum-acik .son-an-bandi { visibility: hidden; }
+
+/* --- Şut geri bildirimi: net ama küçük (oyunu örtmez) --- */
+.geri-bildirim { top: 27%; font-size: clamp(24px, 3.2vw, 36px); text-shadow: 0 2px 0 rgba(8, 19, 33, 0.95), 0 0 16px rgba(8, 19, 33, 0.85); }
+.geri-bildirim small { font-size: 0.5em; margin-top: 4px; }
+
+/* --- Aktif oyuncu: okunur, sıkı --- */
+.aktif-oyuncu { background: rgba(8, 19, 33, 0.84); border-left: 3px solid var(--turkuaz); padding: 5px 10px 6px; }
+.aktif-oyuncu .aktif-rol { color: var(--krem-soluk); }
+
+@media (max-width: 899px) and (orientation: portrait) {
+  .skor-bandi .saat-kutu { min-width: 84px; }
+  .skor-bandi .takim-ben.renkli { padding-left: 16px; }
+  .skor-bandi .takim-rakip.renkli { padding-right: 16px; }
+  .skor-bandi .takim.renkli::before { width: 5px; top: 7px; bottom: 9px; }
+  .skor-bandi .takim-ben.renkli::before { left: 6px; }
+  .skor-bandi .takim-rakip.renkli::before { right: 6px; }
+  .skor-bandi.uzatma .oyun-saati { font-size: 19px; }
+  .hud-sayi { font-size: 20px; }
+  .hud-sayi.uc { font-size: 23px; }
+  .son-an-bandi { font-size: 16px; padding: 3px 12px 2px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .skor-bandi .saat-kutu { min-width: 88px; }
+  .skor-bandi.uzatma .oyun-saati { font-size: 18px; }
+  .hud-sayi { font-size: 19px; }
+  .hud-sayi.uc { font-size: 22px; }
+  .son-an-bandi { font-size: 15px; padding: 2px 12px 1px; }
+  .geri-bildirim { top: 30%; font-size: 24px; }
+  /* Yatay telefon: açılış ipucu ve altyazı ortalanınca "Seç" düğmesine biniyordu (PROMPT-07'den kalan).
+     Sanal kol ile düğme kümesi arasındaki boşluğa sabitlenir (iki uç da kendi kenarına bağlı). */
+  body.dokunmatik-acik .ipucu, body.dokunmatik-acik .altyazi {
+    left: calc(150px + var(--guvenli-sol)); right: calc(270px + var(--guvenli-sag)); transform: none; max-width: none;
+    margin: 0 auto; width: fit-content;
+  }
+  /* Açılış ipucu görünürken spiker altyazısı onun üstüne çıkar (ikisi maç başında aynı anda gelir) */
+  body.dokunmatik-acik:has(#ipucu:not([hidden])) .altyazi { bottom: calc(72px + var(--guvenli-alt)); }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  body.dokunmatik-acik:has(#ipucu:not([hidden])) .altyazi { bottom: calc(334px + var(--guvenli-alt)); }
+}
+
+/* Hareket azaltma: nabız ve sıçrama yok; rozet ve bant animasyonsuz görünür, süresi JS zamanlayıcısıyla biter */
+@media (prefers-reduced-motion: reduce) {
+  .skor-bandi.son10 .saat-kutu, .skor-bandi .takim.sayi-flas .takim-skor, .hud-sayi.goster, .son-an-bandi.goster { animation: none !important; }
+}
+body.hareket-azalt .skor-bandi.son10 .saat-kutu,
+body.hareket-azalt .skor-bandi .takim.sayi-flas .takim-skor,
+body.hareket-azalt .hud-sayi.goster,
+body.hareket-azalt .son-an-bandi.goster { animation: none !important; }
+
+/* PROMPT-10: ilk maçta kısa kontrol kartı. Oyunu durdurmaz, tıklamayı yalnız kendi üstünde alır. */
+.kontrol-karti {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%); z-index: 6;
+  width: min(300px, calc(100vw - 32px)); padding: 12px 14px 12px; border-radius: 12px;
+  background: rgba(18, 24, 32, 0.92); border: 1px solid rgba(36, 214, 199, 0.45); color: var(--krem);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); pointer-events: auto; font-size: 14px; line-height: 1.3;
+}
+.kontrol-karti[hidden] { display: none; }
+.kk-baslik { margin: 0 0 8px; font-family: var(--dar); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--turkuaz); font-size: 15px; }
+.kk-liste { margin: 0; display: grid; gap: 6px; }
+.kk-liste div { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: center; }
+.kk-liste dt { font-family: var(--dar); font-weight: 800; white-space: nowrap; }
+.kk-liste dd { margin: 0; }
+.kontrol-karti kbd {
+  display: inline-block; min-width: 20px; padding: 1px 5px; margin-right: 2px; border-radius: 4px; text-align: center;
+  border: 1px solid rgba(244, 241, 232, 0.45); background: rgba(244, 241, 232, 0.08); font: 700 13px/1.35 var(--dar);
+}
+.kk-dokunmatik { display: none; }
+body.dokunmatik-acik .kk-klavye { display: none; }
+body.dokunmatik-acik .kk-dokunmatik { display: grid; }
+.kk-kapat {
+  margin-top: 10px; width: 100%; min-height: 40px; border-radius: 8px; border: 0; cursor: pointer;
+  background: var(--turkuaz); color: #081321; font: 800 15px var(--dar); text-transform: uppercase; letter-spacing: 0.03em;
+}
+body.dokunmatik-acik .kk-kapat { min-height: 44px; }
+/* Dikey telefon: tabelanın altında, ortada */
+@media (max-width: 600px) {
+  .kontrol-karti { right: 50%; top: calc(126px + var(--guvenli-ust, 0px)); transform: translateX(50%); width: min(320px, calc(100vw - 24px)); }
+}
+/* Yatay telefon: tabelanın altında ortada (sağdaki düğme kümesinden uzak), iki sütun ve sıkı */
+@media (max-height: 480px) and (orientation: landscape) {
+  .kontrol-karti { top: 60px; right: auto; left: 50%; transform: translateX(-50%); width: 330px; padding: 8px 10px; font-size: 12px; line-height: 1.2; }
+  .kk-baslik { margin-bottom: 4px; font-size: 13px; }
+  body.dokunmatik-acik .kk-dokunmatik { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+  .kk-liste div { grid-template-columns: 1fr; gap: 0; }
+  .kk-kapat { margin-top: 6px; min-height: 44px; }
+}
+/* PROMPT-10 QA: kontrol kartı maç öncesi sunumun arkasından görünmez; sunum bitince açılır */
+body.sunum-acik .kontrol-karti { display: none; }
+/* PROMPT-10 QA: dar yatay telefonda (< 800 px) aktif oyuncu paneli skor bandının altına iner; "SEN · GSW" kapanmaz */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 799px) {
+  .aktif-oyuncu { top: calc(58px + var(--guvenli-ust)); }
+}

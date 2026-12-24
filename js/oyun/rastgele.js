@@ -1,0 +1,22 @@
+// Tohumlu rastgele sayı üreteci (mulberry32). Aynı tohum aynı maçı üretir;
+// testlerde sonuçlar tekrarlanabilir olur.
+export function rastgeleUretec(tohum = 1) {
+  let a = tohum >>> 0;
+  const r = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  r.aralik = (min, max) => min + (max - min) * r();
+  r.gauss = () => {
+    let u = 0;
+    let v = 0;
+    while (u === 0) u = r();
+    while (v === 0) v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  };
+  r.sec = (liste) => liste[Math.floor(r() * liste.length)];
+  return r;
+}

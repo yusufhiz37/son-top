@@ -1,0 +1,9 @@
+{
+  "bicim": 1,
+  "etkin": "piper-fahrettin",
+  "yedek": "piper-dfki",
+  "paketler": [
+    "piper-dfki",
+    "piper-fahrettin"
+  ]
+}

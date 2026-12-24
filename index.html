@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SON TOP • 5’e 5 — Kıyı Arena</title>
+  <meta name="description" content="Tarayıcıda 3B 5’e 5 basketbol: 30 takımla Hızlı Maç, Beşini Seç ve Son 8 Saniye. Kurulum ve üyelik gerekmez.">
+  <meta name="author" content="YUSUF HIZ">
+  <meta name="theme-color" content="#081321">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="gorseller/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="gorseller/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="gorseller/apple-touch-icon.png">
+  <!-- Open Graph: og:image yayın adresi belli olunca tam URL ile değiştirilmeli (README > Yayın). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="SON TOP • 5’e 5">
+  <meta property="og:title" content="SON TOP • 5’e 5">
+  <meta property="og:description" content="Tarayıcıda 3B 5’e 5 basketbol: 30 takımla Hızlı Maç, Beşini Seç ve Son 8 Saniye. Kurulum ve üyelik gerekmez.">
+  <meta property="og:image" content="gorseller/paylasim-karti.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Şile kıyısındaki açık hava sahasında gün batımı: deniz, fener, çembere giden basketbol topu ve SON TOP yazısı">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="vendor/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stil.css">
+  <link rel="stylesheet" href="css/hizliMac.css">
+<link rel="stylesheet" href="css/macMenusu.css">
+<link rel="stylesheet" href="css/sonuc.css">
+  <link rel="stylesheet" href="css/hudSon.css">
+  <link rel="stylesheet" href="css/menuSon.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="ekran-giris">
+  <a class="atla" href="#ana-eylemler">Ana menüye geç</a>
+
+  <div id="sahne-kapsayici" aria-hidden="true">
+    <canvas id="sahne"></canvas>
+    <div class="sahne-perde"></div>
+  </div>
+
+  <main id="uygulama">
+    <!-- İLK EKRAN -->
+    <section id="ekran-giris" class="ekran" aria-labelledby="giris-baslik">
+      <nav class="lobi-ust" aria-label="Ses, tam ekran ve ayarlar">
+        <button type="button" class="kose-dugme" id="dugme-ses" aria-pressed="false" aria-label="Sesi kapat" title="Ses">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon ikon-ses-acik"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon ikon-ses-kapali"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="ikon-etiket gorunmez">Ses</span>
+        </button>
+        <button type="button" class="kose-dugme" id="dugme-tam-ekran" aria-pressed="false" aria-label="Tam ekran" title="Tam ekran">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="kose-dugme" id="dugme-ayarlar" aria-haspopup="dialog" aria-label="Ayarlar" title="Ayarlar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </nav>
+
+      <div class="lobi-sol">
+        <h1 id="giris-baslik" class="logo">
+          <span class="logo-ad"><span class="logo-son">SON</span> <span class="logo-top">TOP</span></span>
+          <span class="logo-alt">5v5 Basketbol</span>
+        </h1>
+        <p class="slogan">Beşini seç. Kalan beşe karşı oyna.</p>
+
+        <nav class="lobi-menu" id="ana-eylemler" aria-label="Ana menü">
+          <ol>
+            <li><button type="button" class="menu-oge" id="dugme-hizli" data-menu="hizli">
+              <span class="menu-no" aria-hidden="true">01</span>
+              <span class="menu-metin"><span class="menu-ad">Hızlı maç</span><span class="menu-not">Takımını ve rakibini seç, formayı ve ilk beşi belirle</span></span>
+            </button></li>
+            <li><button type="button" class="menu-oge" id="dugme-besini-sec" data-menu="besini-sec">
+              <span class="menu-no" aria-hidden="true">02</span>
+              <span class="menu-metin"><span class="menu-ad">Beşini seç</span><span class="menu-not">Her pozisyonda birini al, diğeri rakibe geçer</span></span>
+            </button></li>
+            <li><button type="button" class="menu-oge" id="dugme-son8" data-menu="son8">
+              <span class="menu-no" aria-hidden="true">03</span>
+              <span class="menu-metin"><span class="menu-ad">Son 8 saniye</span><span class="menu-not"><span class="menu-skor">48–50</span> İkilikle uzatmaya mı, üçlükle galibiyete mi?</span></span>
+            </button></li>
+            <li><button type="button" class="menu-oge" id="dugme-takimlar" data-menu="takimlar">
+              <span class="menu-no" aria-hidden="true">04</span>
+              <span class="menu-metin"><span class="menu-ad">Takımlar</span><span class="menu-not">30 takım, kadrolar ve oyuncu ayrıntıları</span></span>
+            </button></li>
+            <li><button type="button" class="menu-oge" id="dugme-yardim" data-menu="yardim" aria-haspopup="dialog">
+              <span class="menu-no" aria-hidden="true">05</span>
+              <span class="menu-metin"><span class="menu-ad">Nasıl oynanır</span><span class="menu-not">Kontroller, şut zamanlaması ve kurallar</span></span>
+            </button></li>
+            <li><button type="button" class="menu-oge" id="dugme-menu-ayarlar" data-menu="ayarlar" aria-haspopup="dialog">
+              <span class="menu-no" aria-hidden="true">06</span>
+              <span class="menu-metin"><span class="menu-ad">Ayarlar</span><span class="menu-not">Görüntü, ses ve hareket</span></span>
+            </button></li>
+          </ol>
+        </nav>
+
+        <p class="yukleme-durumu" id="yukleme-durumu" role="status" aria-live="polite">3B sahne hazırlanıyor…</p>
+        <div class="sahne-hata" id="sahne-hata" hidden>
+          <p id="sahne-hata-metin"></p>
+          <button type="button" class="metin-dugme" id="sahne-yeniden">Yeniden dene</button>
+        </div>
+
+        <footer class="lobi-alt">
+          <p class="arena-adi"><span class="arena-isaret" aria-hidden="true"></span>Kıyı Arena <span aria-hidden="true">•</span> Şile</p>
+          <p class="surum">Sürüm 1.1</p>
+          <p class="lobi-ipucu" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> seç <kbd>Enter</kbd> aç</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- KADRO EKRANI -->
+    <section id="ekran-kadro" class="ekran" aria-labelledby="kadro-baslik" hidden>
+      <header class="kadro-ust">
+        <button type="button" class="metin-dugme" id="kadro-ana-menu"><span aria-hidden="true">←</span> Ana menü</button>
+        <h2 id="kadro-baslik" class="bolum-baslik">Beşini Seç</h2>
+        <p class="kadro-ilerleme" id="kadro-ilerleme" aria-label="Kadro ilerlemesi 0 / 5"><span>0</span>/5</p>
+        <div class="ilerleme-cubugu" aria-hidden="true"><span></span></div>
+      </header>
+      <p class="kadro-ipucu">Seçtiğin kart senin tarafına geçer, eşi aynı anda rakibe gider.</p>
+
+      <div class="kadro-govde">
+        <section class="yari-saha" id="saha-benim" aria-labelledby="benim-baslik">
+          <h3 id="benim-baslik" class="saha-baslik benim">Senin beşin <small>açık, çizgili forma</small></h3>
+          <div class="saha-cizim benim-saha">
+            <svg class="saha-svg" viewBox="0 0 200 150" aria-hidden="true" preserveAspectRatio="none">
+              <rect x="1" y="1" width="198" height="148" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="1" y="50" width="58" height="50" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="59" cy="75" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M1 12 H42 A68 68 0 0 1 42 138 H1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="16" cy="75" r="4" fill="none" stroke="#FF6B24" stroke-width="2"/>
+              <line x1="10" y1="64" x2="10" y2="86" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <div class="slotlar"></div>
+          </div>
+        </section>
+
+        <section class="adaylar" aria-labelledby="aday-baslik">
+          <div class="poz-sekmeler" id="poz-sekmeler" role="group" aria-label="Pozisyonlar"></div>
+          <h3 id="aday-baslik" class="aday-baslik">Oyun kurucu · PG</h3>
+          <div class="aday-kartlar" id="aday-kartlar"></div>
+        </section>
+
+        <section class="yari-saha" id="saha-rakip" aria-labelledby="rakip-baslik">
+          <h3 id="rakip-baslik" class="saha-baslik rakip">Rakip beş <small>koyu, düz forma</small></h3>
+          <div class="saha-cizim rakip-saha">
+            <svg class="saha-svg" viewBox="0 0 200 150" aria-hidden="true" preserveAspectRatio="none">
+              <rect x="1" y="1" width="198" height="148" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="141" y="50" width="58" height="50" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="141" cy="75" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M199 12 H158 A68 68 0 0 0 158 138 H199" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="184" cy="75" r="4" fill="none" stroke="#FF6B24" stroke-width="2"/>
+              <line x1="190" y1="64" x2="190" y2="86" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <div class="slotlar"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="kadro-ozet" aria-label="İki beşin özeti">
+        <div class="ozet-takim benim"><h3>Senin beşin</h3><ul id="ozet-benim"></ul></div>
+        <div class="ozet-takim rakip"><h3>Rakip beş</h3><ul id="ozet-rakip"></ul></div>
+      </div>
+
+      <footer class="kadro-eylemler">
+        <div class="kadro-araclar">
+          <button type="button" class="metin-dugme" id="kadro-geri-al">Geri al</button>
+          <button type="button" class="metin-dugme" id="kadro-rastgele">Boşları rastgele doldur</button>
+          <button type="button" class="metin-dugme" id="kadro-sifirla">Sıfırla</button>
+        </div>
+        <p class="kadro-uyari" id="kadro-uyari">Maça başlamak için beş pozisyonu da doldur (0/5).</p>
+        <div class="kadro-baslat">
+          <button type="button" class="eylem kucuk ikincil-eylem" id="kadro-son8" aria-disabled="true">Bu beşle Son 8 Saniye</button>
+          <button type="button" class="eylem kucuk birincil" id="kadro-basla" aria-disabled="true">Tam maçı başlat</button>
+        </div>
+      </footer>
+      <p class="gorunmez" id="kadro-duyuru" role="status" aria-live="polite"></p>
+
+      <!-- EŞLEŞME (5/5 tamamlanınca) -->
+      <section class="vs-panel" id="kadro-vs" hidden aria-labelledby="vs-baslik" tabindex="-1">
+        <h2 id="vs-baslik" class="vs-baslik">Eşleşme hazır</h2>
+        <div class="vs-sahne">
+          <div class="vs-takim benim">
+            <h3 class="vs-takim-ad">Senin beşin <small>açık, çizgili forma</small></h3>
+            <ol class="vs-liste" id="vs-benim"></ol>
+            <p class="vs-guc">Ortalama güç <strong id="vs-guc-benim">–</strong></p>
+          </div>
+          <div class="vs-orta" aria-hidden="true"><span>VS</span></div>
+          <div class="vs-takim rakip">
+            <h3 class="vs-takim-ad">Rakip beş <small>koyu, düz forma</small></h3>
+            <ol class="vs-liste" id="vs-rakip"></ol>
+            <p class="vs-guc">Ortalama güç <strong id="vs-guc-rakip">–</strong></p>
+          </div>
+        </div>
+        <div class="vs-eylemler">
+          <button type="button" class="eylem birincil" id="vs-basla"><span class="eylem-ad">Maça başla</span><span class="eylem-not">90 saniyelik 5’e 5</span></button>
+          <button type="button" class="eylem ikincil-eylem" id="vs-son8"><span class="eylem-ad">Son 8 saniye</span><span class="eylem-not">48–50, top sende</span></button>
+          <button type="button" class="metin-dugme" id="vs-degistir">Kadroyu değiştir</button>
+          <button type="button" class="metin-dugme" id="vs-menu">Ana menü</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- HIZLI MAÇ ve TAKIMLAR (PROMPT-07): içini js/arayuz/hizliMac/akis.js kurar -->
+    <section id="ekran-hizli" class="ekran" aria-label="Hızlı Maç" hidden></section>
+
+    <!-- MAÇ EKRANI -->
+    <section id="ekran-oyun" class="ekran" aria-label="Maç" tabindex="-1" hidden>
+      <div class="skor-bandi" id="skor-bandi">
+        <div class="takim takim-ben"><span class="takim-ad">SEN</span><span class="takim-skor" id="skor-ben">48</span></div>
+        <div class="saat-kutu">
+          <span class="oyun-saati" id="oyun-saati">0:08.0</span>
+          <span class="evre" id="evre">SON HÜCUM</span>
+        </div>
+        <div class="takim takim-rakip"><span class="takim-skor" id="skor-rakip">50</span><span class="takim-ad">RAKİP</span></div>
+        <div class="hucum-saati" id="hucum-saati"><span class="hs-etiket">HÜCUM</span><span id="hucum-saati-deger">—</span></div>
+      </div>
+      <p class="gorunmez" id="skor-duyuru" role="status" aria-live="polite"></p>
+      <button type="button" class="ikon-dugme duraklat-dugme" id="dugme-duraklat" aria-label="Duraklat (Escape)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+      </button>
+      <div class="gorev-bandi" id="gorev-bandi" hidden>
+        <p><strong>48–50, 8 saniye.</strong> Üçlük kazandırır, ikilik uzatmaya götürür.</p>
+      </div>
+      <p class="ipucu" id="ipucu" hidden></p>
+      <!-- PROMPT-10: cihazdaki ilk maçta kısa kontrol kartı (oyunu durdurmaz; Nasıl Oynanır > Kontroller'de tamamı var) -->
+      <aside class="kontrol-karti" id="kontrol-karti" hidden aria-label="Kontroller">
+        <p class="kk-baslik">Kontroller</p>
+        <dl class="kk-liste kk-klavye">
+          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Hareket</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd>Depar</dd></div>
+          <div><dt><kbd>Boşluk</kbd></dt><dd>Basılı tut, işarette bırak: şut · savunmada blok</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Pas · savunmada oyuncu değiştir</dd></div>
+          <div><dt><kbd>Q</kbd> + <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Seçilen arkadaşa doğrudan pas</dd></div>
+          <div><dt><kbd>F</kbd> <kbd>C</kbd></dt><dd>Top çal · çapraz</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Maç menüsü</dd></div>
+        </dl>
+        <dl class="kk-liste kk-dokunmatik">
+          <div><dt>Sol kol</dt><dd>Hareket · sonuna kadar it: depar</dd></div>
+          <div><dt>Şut</dt><dd>Basılı tut, işarette bırak</dd></div>
+          <div><dt>Pas</dt><dd>Pas · savunmada oyuncu değiştir</dd></div>
+          <div><dt>Blok · Çal</dt><dd>Savunma</dd></div>
+        </dl>
+        <button type="button" class="kk-kapat" id="kontrol-karti-kapat">Anladım</button>
+      </aside>
+      <p class="aktif-oyuncu" id="aktif-oyuncu" aria-live="off"></p>
+      <!-- PROMPT-08: kontrol edilen oyuncunun kondisyonu (yalnız Hızlı Maç; hud.js aktif oyuncu etiketinin altına taşır) -->
+      <span class="aktif-kond" id="aktif-kond" hidden title="Kondisyon"><span class="aktif-kond-cubuk" aria-hidden="true"><span class="aktif-kond-dolu"></span></span><span class="aktif-kond-deger"></span></span>
+      <!-- PROMPT-08: kısa maç bildirimleri (oyuncu değişikliği, mola, yorgunluk) -->
+      <div class="mac-bildirimler" id="mac-bildirimler" role="status" aria-live="polite"></div>
+      <div class="sut-gostergesi" id="sut-gostergesi" hidden aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path class="yay-zemin" d="M20 86 A42 42 0 1 1 80 86"/>
+          <path class="yay-ideal" id="yay-ideal" d=""/>
+          <path class="yay-dolu" id="yay-dolu" d=""/>
+          <line class="centik" id="centik-1" x1="0" y1="0" x2="0" y2="0"/>
+          <line class="centik" id="centik-2" x1="0" y1="0" x2="0" y2="0"/>
+        </svg>
+      </div>
+      <p class="geri-bildirim" id="geri-bildirim" aria-live="polite"></p>
+      <div id="mac-sunumu" class="mac-sunumu" hidden></div>
+      <!-- PROMPT-07 §2: ekran dışında kalan kontrol edilen oyuncu ve top için kenar işaretleri (dikey telefonda ~10 m görünür) -->
+      <div class="kenar-isaret kenar-ben" id="kenar-ben" aria-hidden="true" hidden><span class="kenar-ok"></span><span class="kenar-no"></span></div>
+      <div class="kenar-isaret kenar-top" id="kenar-top" aria-hidden="true" hidden><span class="kenar-ok"></span></div>
+      <div class="dokunmatik" id="dokunmatik" aria-hidden="true">
+        <div class="kol-alani" id="kol-alani">
+          <div class="kol-taban" id="kol-taban"><div class="kol-topuz" id="kol-topuz"></div></div>
+          <span class="kol-ipucu">Hareket</span>
+        </div>
+        <!-- Doğrudan pas (PROMPT-06): "Seç" açınca dört arkadaş numarayla seçilir -->
+        <div class="dokun-pas-secim" id="dokun-pas-secim" hidden>
+          <button type="button" class="dokun-no" data-no="1" tabindex="-1">1</button>
+          <button type="button" class="dokun-no" data-no="2" tabindex="-1">2</button>
+          <button type="button" class="dokun-no" data-no="3" tabindex="-1">3</button>
+          <button type="button" class="dokun-no" data-no="4" tabindex="-1">4</button>
+        </div>
+        <div class="dokun-dugmeler">
+          <button type="button" class="dokun-dugme kucuk" id="dokun-pas-sec" tabindex="-1" aria-label="Doğrudan pas seçimi"><span>Seç</span></button>
+          <button type="button" class="dokun-dugme" id="dokun-pas" tabindex="-1"><span id="dokun-pas-etiket">Pas</span></button>
+          <button type="button" class="dokun-dugme buyuk" id="dokun-sut" tabindex="-1"><span id="dokun-sut-etiket">Şut</span></button>
+          <!-- PROMPT-08: bağlama göre hücumda Çapraz (C), savunmada Çal (F) -->
+          <button type="button" class="dokun-dugme orta" id="dokun-ozel" tabindex="-1"><span id="dokun-ozel-etiket">Çapraz</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SONUÇ EKRANI -->
+    <section id="ekran-sonuc" class="ekran" aria-labelledby="sonuc-baslik" hidden>
+      <div class="sonuc-kart">
+        <p class="sonuc-ust" id="sonuc-ust">SON 8 SANİYE</p>
+        <h2 id="sonuc-baslik" class="sonuc-baslik" tabindex="-1">Kazandın</h2>
+        <div class="sonuc-skor" id="sonuc-skor"></div>
+        <p class="sonuc-bilgi" id="sonuc-bilgi"></p>
+        <p class="sonuc-cumle" id="sonuc-cumle"></p>
+        <div class="sonuc-detay" id="sonuc-detay"></div>
+        <div class="sonuc-eylemler" id="sonuc-eylemler"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="altyazi" id="altyazi" role="status" aria-live="polite" hidden>
+    <span class="altyazi-isim" id="altyazi-isim"></span><span class="altyazi-metin" id="altyazi-metin"></span>
+  </div>
+
+  <!-- AYARLAR -->
+  <dialog id="diyalog-ayarlar" class="diyalog" aria-labelledby="ayarlar-baslik">
+    <form method="dialog" class="diyalog-ic">
+      <div class="diyalog-baslik-satir">
+        <h2 id="ayarlar-baslik" class="bolum-baslik">Ayarlar</h2>
+        <button class="kapat-dugme" value="kapat" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sekme-dizi" role="tablist" aria-label="Ayar bölümleri">
+        <button type="button" role="tab" class="sekme" id="ayar-sekme-ses" aria-controls="ayar-panel-ses" aria-selected="true">Ses</button>
+        <button type="button" role="tab" class="sekme" id="ayar-sekme-goruntu" aria-controls="ayar-panel-goruntu" aria-selected="false" tabindex="-1">Görüntü</button>
+        <button type="button" role="tab" class="sekme" id="ayar-sekme-kontrol" aria-controls="ayar-panel-kontrol" aria-selected="false" tabindex="-1">Kontroller</button>
+      </div>
+      <div class="sekme-panel" id="ayar-panel-ses" role="tabpanel" aria-labelledby="ayar-sekme-ses">
+      <fieldset>
+        <legend class="gorunmez">Ses</legend>
+        <label class="anahtar"><input type="checkbox" id="ayar-sessiz"><span>Tümünü sessize al</span></label>
+        <div class="ses-kaydiricilar">
+          <label class="kaydirici"><span>Genel ses</span><input type="range" id="ayar-sesAna" data-ses="sesAna" min="0" max="100" step="5"><output for="ayar-sesAna"></output></label>
+          <label class="kaydirici"><span>Spiker</span><input type="range" id="ayar-sesSpiker" data-ses="sesSpiker" min="0" max="100" step="5"><output for="ayar-sesSpiker"></output></label>
+          <label class="kaydirici"><span>Tribün</span><input type="range" id="ayar-sesTribun" data-ses="sesTribun" min="0" max="100" step="5"><output for="ayar-sesTribun"></output></label>
+          <label class="kaydirici"><span>Saha efektleri</span><input type="range" id="ayar-sesEfekt" data-ses="sesEfekt" min="0" max="100" step="5"><output for="ayar-sesEfekt"></output></label>
+          <label class="kaydirici"><span>Menü müziği</span><input type="range" id="ayar-sesMuzik" data-ses="sesMuzik" min="0" max="100" step="5"><output for="ayar-sesMuzik"></output></label>
+          <label class="kaydirici"><span>Arayüz sesleri</span><input type="range" id="ayar-sesArayuz" data-ses="sesArayuz" min="0" max="100" step="5"><output for="ayar-sesArayuz"></output></label>
+        </div>
+        <label class="secim spiker-paketi"><span>Spiker sesi</span>
+          <select id="ayar-spiker-paketi"><option value="">Varsayılan</option></select>
+        </label>
+        <label class="anahtar"><input type="checkbox" id="ayar-altyazi"><span>Spiker altyazısı</span></label>
+        <label class="anahtar"><input type="checkbox" id="ayar-tarayici-sesi"><span>Kaydı olmayan cümlede tarayıcının konuşma sesi</span></label>
+        <button type="button" class="metin-dugme" id="ayar-ses-sifirla">Ses ayarlarını varsayılana döndür</button>
+        <p class="ayar-not" id="ayar-ses-durum"></p>
+      </fieldset>
+      </div>
+      <div class="sekme-panel" id="ayar-panel-goruntu" role="tabpanel" aria-labelledby="ayar-sekme-goruntu" hidden>
+      <fieldset>
+        <legend class="gorunmez">Görüntü</legend>
+        <label class="secim"><span>Grafik kalitesi</span>
+          <select id="ayar-kalite">
+            <option value="otomatik">Otomatik (ölçerek ayarlar)</option>
+            <option value="dusuk">Düşük (pil ve eski cihaz)</option>
+            <option value="orta">Orta</option>
+            <option value="yuksek">Yüksek</option>
+            <option value="ultra">Ultra (güçlü ekran kartı)</option>
+          </select>
+        </label>
+        <label class="secim"><span>Maç kamerası</span>
+          <select id="ayar-kamera">
+            <option value="yayin">Yayın kamerası</option>
+            <option value="takip">Oyuncu takip kamerası</option>
+            <option value="genis">Geniş taktik kamerası</option>
+          </select>
+        </label>
+        <label class="secim"><span>Hareketi azalt</span>
+          <select id="ayar-hareket">
+            <option value="sistem">Sistem tercihine uy</option>
+            <option value="acik">Açık</option>
+            <option value="kapali">Kapalı</option>
+          </select>
+        </label>
+      </fieldset>
+      </div>
+      <div class="sekme-panel" id="ayar-panel-kontrol" role="tabpanel" aria-labelledby="ayar-sekme-kontrol" hidden>
+      <fieldset>
+        <legend class="gorunmez">Kontroller</legend>
+        <label class="secim"><span>Dokunmatik kontroller</span>
+          <select id="ayar-dokunmatik">
+            <option value="otomatik">Dokunmatik ekranda göster</option>
+            <option value="acik">Her zaman göster</option>
+            <option value="kapali">Gizle (klavye)</option>
+          </select>
+        </label>
+        <p class="ayar-not">Klavye: yön tuşları ya da WASD, Boşluk şut ve blok, E pas, Q + 1–4 doğrudan pas, F top çalma, C çapraz, Shift hızlı koşu, Esc maç menüsü.</p>
+      </fieldset>
+      </div>
+      <p class="ayar-not" id="ayar-depolama"></p>
+      <div class="diyalog-eylem"><button class="eylem kucuk birincil" value="kapat">Tamam</button></div>
+    </form>
+  </dialog>
+
+  <!-- YARDIM -->
+  <dialog id="diyalog-yardim" class="diyalog genis" aria-labelledby="yardim-baslik">
+    <form method="dialog" class="diyalog-ic">
+      <div class="diyalog-baslik-satir">
+        <h2 id="yardim-baslik" class="bolum-baslik">Nasıl oynanır</h2>
+        <button class="kapat-dugme" value="kapat" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sekme-dizi" role="tablist" aria-label="Yardım bölümleri">
+        <button type="button" role="tab" class="sekme" id="sekme-oyun" aria-controls="panel-oyun" aria-selected="true">Oyun</button>
+        <button type="button" role="tab" class="sekme" id="sekme-kontrol" aria-controls="panel-kontrol" aria-selected="false" tabindex="-1">Kontroller</button>
+        <button type="button" role="tab" class="sekme" id="sekme-hakkinda" aria-controls="panel-hakkinda" aria-selected="false" tabindex="-1">Hakkında</button>
+      </div>
+
+      <div class="sekme-panel" id="panel-oyun" role="tabpanel" aria-labelledby="sekme-oyun">
+        <div class="yardim-izgara">
+          <section>
+            <h3>Hızlı maç</h3>
+            <p>30 takımdan kendi takımını ve rakibini seç, formaları ve ilk beşi belirle. Süre 90 saniyeden 10 dakikaya kadar; hücum saati süreyle büyür (12–24 sn). Zorluk yalnız rakibin kararlarını değiştirir. Bilgisayar diğer dokuz oyuncuyu yönetir.</p>
+          </section>
+          <section>
+            <h3>Beşini seç</h3>
+            <p>Her pozisyonda iki aday var. Birini alırsın, diğeri rakibin beşine geçer. Beş pozisyon dolunca karşılaşma ekranından maça çıkarsın.</p>
+          </section>
+          <section>
+            <h3>Son 8 saniye</h3>
+            <p>48–50 gerideyken top oyun kurucunda. Üçlük 51–50 kazandırır. İkilik 50–50 ile ilk sayının kazandığı uzatmaya götürür. Süre sen ilk hareketi yapana kadar başlamaz.</p>
+          </section>
+          <section>
+            <h3>Şut zamanlaması</h3>
+            <p>Şutu basılı tut: oyuncunun yanında bir yay dolar. Yay iki çentiğin arasındayken bırak. Potaya yakınsan aynı düğme turnike ya da smaç yapar.</p>
+          </section>
+          <section>
+            <h3>Sayı</h3>
+            <p>Şuttan önce bastığın son nokta üçlük çizgisinin dışındaysa üç, çizginin üstü ya da içiyse iki sayıdır. Süre bitmeden elinden çıkan top sayılır.</p>
+          </section>
+          <section>
+            <h3>Maçtan sonra</h3>
+            <p>Rövanş aynı beşlerle başlar. Tarafları değiştir, rakibe bıraktığın beşi sana verir. Beraberlikte ilk sayıyı atan kazanır.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="sekme-panel" id="panel-kontrol" role="tabpanel" aria-labelledby="sekme-kontrol" hidden>
+        <table class="kontrol-tablosu">
+          <caption class="gorunmez">Klavye ve dokunmatik kontroller</caption>
+          <thead><tr><th scope="col">Eylem</th><th scope="col">Klavye</th><th scope="col">Dokunmatik</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hareket</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ya da yön tuşları</td><td>Sol başparmakla sanal kol</td></tr>
+            <tr><th scope="row">Şut, turnike, smaç</th><td><kbd>Boşluk</kbd> basılı tut, bırak</td><td>Şut düğmesi basılı tut, bırak</td></tr>
+            <tr><th scope="row">Pas, savunmacı değiştir</th><td><kbd>E</kbd></td><td>Pas / Değiştir</td></tr>
+            <tr><th scope="row">Doğrudan pas</th><td><kbd>Q</kbd> basılıyken <kbd>1</kbd>–<kbd>4</kbd></td><td>Seç, sonra numara</td></tr>
+            <tr><th scope="row">Blok</th><td><kbd>Boşluk</kbd>, şutçu sıçrarken</td><td>Blok, şutçu sıçrarken</td></tr>
+            <tr><th scope="row">Top çalma (savunmada)</th><td><kbd>F</kbd></td><td>Çal</td></tr>
+            <tr><th scope="row">Çapraz top sürme (top sende)</th><td><kbd>C</kbd></td><td>Çapraz</td></tr>
+            <tr><th scope="row">Hızlı koşu</th><td><kbd>Shift</kbd></td><td>Kolu sonuna kadar it</td></tr>
+            <tr><th scope="row">Duraklat ve maç menüsü</th><td><kbd>Esc</kbd></td><td>Üstteki duraklat düğmesi</td></tr>
+          </tbody>
+        </table>
+        <h3>Maç menüsü (Hızlı maç)</h3>
+        <p><strong>Oyuncu değişikliği:</strong> Esc ile menüyü aç, “Kadro ve oyuncu değişikliği”nde önce çıkacak, sonra girecek oyuncuyu seç ve karşılaştırmayı onayla. Oyun akarken değişiklik ilk ölü topta, molada ya da ölü topta hemen uygulanır; bekleyen değişiklik iptal edilebilir.</p>
+        <p><strong>Mola:</strong> Süreye göre 1–3 hakkın var. Topa sahipken ya da ölü topta hemen, değilse ilk uygun anda alınır. Molada herkesin kondisyonu biraz toparlanır ve değişiklikler hemen uygulanır.</p>
+        <p><strong>Taktik:</strong> Hücumda Dengeli, Hızlı hücum, Dış şut, Pota altı, Pick and roll; savunmada Adam adama, Alan 2-3, Alan 3-2, Tam saha baskı, Boyalı alanı koru. Maçtan önce ayarlar adımında, maç içinde menüden seçilir.</p>
+        <p><strong>Kondisyon:</strong> Koşu, depar, baskı, sıçrama ve top sürme yorar; yedekteki oyuncu dinlenir. Oyuncu etiketinin altındaki çubuk kontrol ettiğin oyuncunun kondisyonudur. 80'in altında hız, şut ve savunma azar azar düşer; çok yorulan oyuncu için kısa bir uyarı çıkar.</p>
+        <p>Beşini seç ve Son 8 saniye’de değişiklik, mola ve taktik yoktur.</p>
+        <p class="ayar-not">Menüde <kbd>↑</kbd> <kbd>↓</kbd> ile gezin, <kbd>Enter</kbd> ile seç, <kbd>Esc</kbd> ile geri dön. E, yakındaki boş ve pas yolu güvenli arkadaşı seçer; yön tutulursa o taraftaki arkadaş öne çıkar, ama yolu kapalı ya da çok uzak arkadaşa yön tek başına pas attırmaz. Küçük ok hedefi gösterir; E her zaman oktaki arkadaşa atar. <kbd>Q</kbd> basılı tutulursa arkadaşların üstünde 1–4 numaraları çıkar; numaraya basınca top doğrudan o oyuncuya gider. Dokunmatikte “Seç” numara düğmelerini açar. Blokta zamanlama önemlidir: şut hazırlığının başında sıçrarsan top elden çıkarken yere inmiş olursun; şutçu yerden kalkarken sıçra.</p>
+      </div>
+
+      <div class="sekme-panel" id="panel-hakkinda" role="tabpanel" aria-labelledby="sekme-hakkinda" hidden>
+        <h3>Tarayıcı desteği</h3>
+        <p id="destek-metni">3B maç için WebGL destekleyen güncel bir tarayıcı gerekir (Chrome, Edge, Firefox ya da Safari’nin son sürümleri). WebGL kapalıysa kadro ekranı ve anons önizlemesi yine çalışır.</p>
+        <h3>Teknik</h3>
+        <p>HTML, CSS, sade JavaScript modülleri ve Three.js r187. Simülasyon saniyede 120 sabit adımla ilerler. Sporcular kodla örülen iskeletli modellerdir; seyirciler tek çizim çağrısında çoğaltılır.</p>
+        <h3>Kaynaklar ve lisanslar</h3>
+        <ul class="lisanslar">
+          <li>Three.js r187, MIT lisansı (<a href="vendor/three/LICENSE">lisans metni</a>)</li>
+          <li>Barlow ve Barlow Condensed yazı tipleri, SIL Open Font License 1.1 (<a href="vendor/fonts/OFL.txt">lisans metni</a>)</li>
+          <li>Saha, sporcular, seyirciler, forma desenleri ve paylaşım kartı bu projede kodla üretildi.</li>
+          <li>Saha, tribün, arayüz sesleri ve menü müziği Freesound’daki CC0 (kamu malı) kayıtlardan kesilip düzenlendi; kaynak listesi: <a href="sesler/KAYNAKLAR.md">sesler/KAYNAKLAR.md</a>.</li>
+          <li>Spiker sesi Piper (GPL-3.0) ile önceden üretildi: varsayılan ses tr_TR-fahrettin-medium, Ayarlar'dan seçilebilen eski ses tr_TR-dfki-medium (dfki-ot-data, CC BY-NC-SA 4.0). İki model de araştırma amaçlı lisanslı lessac sesinden ince ayarlıdır; kayıtlar yalnız ticari olmayan eğitim amaçlı kullanılır. Sentetik sestir; gerçek bir spikerin taklidi değildir. Ayrıntı: <a href="sesler/KAYNAKLAR.md">sesler/KAYNAKLAR.md</a>.</li>
+          <li>Oyuncu adları yalnızca metin olarak kullanılır. Sahadaki sporcular özgün, stilize modellerdir; görünüşleri isimlerden değil pozisyon ve kadrodaki sıradan gelir, gerçek bir kişiyi temsil etmez. Takım amblemleri ve formalar bu projede kodla çizildi; resmî logo ya da forma değildir.</li>
+          <li>NBA kadroları herkese açık kaynaklardan (NBA.com, Basketball-Reference, ESPN) doğrulandı; oyun değerleri bu istatistiklerden türetilmiştir, ticari bir oyundan alınmamıştır. Eksik bilgiler boş bırakılır, tahmini değerler işaretlidir. Beşini Seç ve Son 8 Saniye'deki on adayın değerleri oyun dengesi içindir.</li>
+        </ul>
+        <h3>Proje</h3>
+        <p>Web Tasarım Laboratuvarı dersi için hazırlanmış bağımsız bir eğitim çalışmasıdır; NBA’in, bir takımın ya da oyuncunun resmî ürünü değildir ve onlarla bağı yoktur. Hazırlayan: YUSUF HIZ, Işık Üniversitesi Yönetim Bilişim Sistemleri, 2026-2027 Güz. Geliştirmede Claude Code yapay zekâ kodlama asistanı kullanıldı. Tam kaynak listesi: <a href="KAYNAKLAR.md">KAYNAKLAR.md</a>.</p>
+        <p class="ayar-not">SON TOP • Sürüm 1.1 · Kıyı Arena, Şile</p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DURAKLAT / MAÇ MENÜSÜ (PROMPT-08): içini ve alt görünümlerini js/arayuz/macMenusu.js yönetir -->
+  <dialog id="diyalog-duraklat" class="diyalog mac-menusu" aria-labelledby="duraklat-baslik" data-gorunum="ana">
+    <div class="diyalog-ic mm-ic">
+      <div class="mm-ust">
+        <button type="button" class="metin-dugme mm-geri" hidden><span aria-hidden="true">←</span> Geri</button>
+        <div class="mm-baslik-kap">
+          <p class="mm-ust-etiket" id="mm-ust-etiket">Duraklatıldı</p>
+          <h2 id="duraklat-baslik" class="bolum-baslik mm-baslik" tabindex="-1">Maç menüsü</h2>
+        </div>
+        <button type="button" class="kapat-dugme mm-kapat" aria-label="Menüyü kapat ve maça devam et">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="mm-ozet" id="duraklat-ozet"></p>
+      <p class="mm-mola-bilgi" id="mm-mola-bilgi" hidden></p>
+
+      <div class="mm-gorunum mm-ana" data-gorunum="ana">
+        <ul class="mm-liste">
+          <li><button type="button" class="mm-oge birincil" data-eylem="devam" id="duraklat-devam"><span class="mm-oge-ad">Maça devam et</span><span class="mm-oge-not">Esc</span></button></li>
+          <li data-yonetim><button type="button" class="mm-oge" data-eylem="kadro" id="duraklat-kadro"><span class="mm-oge-ad">Kadro ve oyuncu değişikliği</span><span class="mm-oge-not" data-not="kadro"></span></button></li>
+          <li data-yonetim><button type="button" class="mm-oge" data-eylem="taktik" id="duraklat-taktik"><span class="mm-oge-ad">Taktikler</span><span class="mm-oge-not" data-not="taktik"></span></button></li>
+          <li><button type="button" class="mm-oge" data-eylem="istatistik" id="duraklat-istatistik"><span class="mm-oge-ad">Maç istatistikleri</span><span class="mm-oge-not">İki takım, oyuncu oyuncu</span></button></li>
+          <li data-yonetim><button type="button" class="mm-oge" data-eylem="mola" id="duraklat-mola"><span class="mm-oge-ad" data-ad="mola">Mola al</span><span class="mm-oge-not" data-not="mola"></span></button></li>
+          <li><button type="button" class="mm-oge" data-eylem="ayarlar" id="duraklat-ayarlar"><span class="mm-oge-ad">Ayarlar</span><span class="mm-oge-not">Görüntü, ses, kontroller</span></button></li>
+          <li><button type="button" class="mm-oge" data-eylem="yardim" id="duraklat-yardim"><span class="mm-oge-ad">Kontroller</span><span class="mm-oge-not">Tuşlar ve dokunmatik düğmeler</span></button></li>
+          <li><button type="button" class="mm-oge" data-eylem="yeniden" id="duraklat-yeniden"><span class="mm-oge-ad">Maçı yeniden başlat</span><span class="mm-oge-not">Aynı kadrolarla baştan</span></button></li>
+          <li><button type="button" class="mm-oge" data-eylem="menu" id="duraklat-menu"><span class="mm-oge-ad">Ana menüye dön</span><span class="mm-oge-not">Bu maç kaydedilmez</span></button></li>
+        </ul>
+        <p class="mm-durum" id="mm-ana-durum" role="status" aria-live="polite"></p>
+      </div>
+      <div class="mm-gorunum mm-kadro" data-gorunum="kadro" hidden></div>
+      <div class="mm-gorunum mm-taktik" data-gorunum="taktik" hidden></div>
+      <div class="mm-gorunum mm-istatistik" data-gorunum="istatistik" hidden></div>
+      <div class="mm-gorunum mm-onay" data-gorunum="onay" hidden>
+        <p class="mm-onay-metin" id="mm-onay-metin"></p>
+        <div class="mm-onay-eylem">
+          <button type="button" class="eylem kucuk birincil" id="mm-onay-evet">Evet</button>
+          <button type="button" class="eylem kucuk ikincil-eylem" id="mm-onay-hayir">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">SON TOP için JavaScript gerekir. Lütfen tarayıcında JavaScript’i aç.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* SON TOP • PROMPT-09 §8–§9: ana menünün son düzeni ve maç dışı ekranların görsel düzeltmeleri.
+   Palet: lacivert #081321 · antrasit #121820 · kırık beyaz #F4F1E8 · turkuaz #24D6C7 (odak, sen) · turuncu #FF6B24 (birincil eylem).
+   Bu dosya stil.css, hizliMac.css, macMenusu.css ve sonuc.css'ten sonra yüklenir; HUD ve maç sunumu seçicilerine dokunmaz. */
+
+/* ======================================================================
+   1. ANA MENÜ
+   Hiyerarşi: Hızlı Maç (birincil, büyük) → Beşini Seç, Son 8 Saniye (modlar) → Takımlar, Nasıl Oynanır, Ayarlar (araçlar).
+   Açıklamalar sabittir (üzerine gelince düzen kaymaz); vurgu yalnız renk ve ince turuncu çizgiyle yapılır.
+   ====================================================================== */
+
+/* Okunurluk perdesi: sol sütun koyu, sahne sağda açık; üstte köşe düğmeleri, altta künye için hafif koyulaşma */
+body.ekran-giris .sahne-perde {
+  background:
+    linear-gradient(90deg, rgba(8, 19, 33, 0.97) 0%, rgba(8, 19, 33, 0.94) 28%, rgba(8, 19, 33, 0.82) 36%, rgba(8, 19, 33, 0.4) 48%, rgba(8, 19, 33, 0) 60%),
+    linear-gradient(0deg, rgba(8, 19, 33, 0.62) 0%, rgba(8, 19, 33, 0) 22%),
+    linear-gradient(180deg, rgba(8, 19, 33, 0.5) 0%, rgba(8, 19, 33, 0) 15%);
+}
+
+/* Sol sütun biraz geniş: açıklamalar 1280 px'te de tek satır; logo + menü bloğu dikeyde ortalanır, künye altta */
+#ekran-giris { grid-template-columns: minmax(420px, 37%) 1fr; }
+.lobi-sol { justify-content: flex-start; padding-right: 20px; }
+.lobi-sol > .logo { margin-top: auto; }
+.lobi-alt { margin-top: auto; }
+.logo-alt { color: rgba(244, 241, 232, 0.8); }
+.slogan { margin-top: 12px; color: rgba(244, 241, 232, 0.8); }
+
+.lobi-menu { margin-top: clamp(20px, 4.2vh, 44px); max-width: 460px; }
+.lobi-menu ol { gap: 0; }
+
+/* Bütün satırlar */
+.menu-oge {
+  grid-template-columns: 2.5em minmax(0, 1fr); align-items: baseline;
+  min-height: 48px; padding: 9px 16px 9px 18px; border-radius: 0 10px 10px 0;
+  transition: transform 0.18s cubic-bezier(.2, .7, .2, 1), color 0.15s ease, background-color 0.18s ease;
+}
+.menu-oge::before { top: 10px; bottom: 10px; width: 3px; }
+.menu-no { font-size: 14px; color: rgba(244, 241, 232, 0.56); }
+.menu-metin { gap: 4px; }
+.menu-ad { font-size: 30px; line-height: 0.95; letter-spacing: 0.01em; }
+.menu-not {
+  max-height: none; opacity: 1; overflow: visible;
+  font-size: 14px; line-height: 1.3; color: rgba(244, 241, 232, 0.72);
+}
+.menu-skor { font-size: 14px; padding: 0 6px; margin-right: 4px; }
+
+/* 1 — Hızlı Maç: öne çıkan, kart gibi duran birincil satır (seçili değilken de belli) */
+.lobi-menu li:first-child .menu-oge {
+  min-height: 0; padding-top: 14px; padding-bottom: 14px;
+  background: linear-gradient(90deg, rgba(255, 107, 36, 0.12), rgba(255, 107, 36, 0.02) 70%, rgba(255, 107, 36, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 107, 36, 0.28), inset 0 -1px 0 rgba(255, 107, 36, 0.12);
+}
+.lobi-menu li:first-child .menu-ad { font-size: clamp(44px, 3.5vw, 56px); line-height: 0.9; }
+.lobi-menu li:first-child .menu-no { color: var(--turuncu); }
+.lobi-menu li:first-child .menu-not { font-size: 15px; color: rgba(244, 241, 232, 0.82); }
+
+/* 2–3 — oyun modları */
+.lobi-menu li:nth-child(2) { margin-top: 10px; }
+
+/* 4–6 — araçlar: küçük, açıklamasız (açıklama erişilebilir adda kalır) */
+.lobi-menu li:nth-child(4) { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(244, 241, 232, 0.12); }
+.lobi-menu li:nth-child(n + 4) .menu-oge { min-height: 44px; padding-top: 6px; padding-bottom: 6px; align-items: center; }
+.lobi-menu li:nth-child(n + 4) .menu-oge::before { top: 9px; bottom: 9px; }
+.lobi-menu li:nth-child(n + 4) .menu-ad { font-size: 22px; letter-spacing: 0.04em; color: rgba(244, 241, 232, 0.88); }
+.lobi-menu li:nth-child(n + 4) .menu-not {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Vurgu (fare, klavye, odak): turuncu ad ve çizgi, hafif zemin; açıklama aynı yerde kalır */
+.menu-oge.aktif { transform: translateX(6px); background: linear-gradient(90deg, rgba(255, 107, 36, 0.16), rgba(255, 107, 36, 0) 85%); }
+.menu-oge.aktif .menu-not { max-height: none; opacity: 1; }
+.lobi-menu li:nth-child(n + 4) .menu-oge.aktif .menu-ad { color: var(--turuncu); }
+.lobi-menu li:first-child .menu-oge.aktif { background: linear-gradient(90deg, rgba(255, 107, 36, 0.24), rgba(255, 107, 36, 0.04) 75%, rgba(255, 107, 36, 0)); }
+.menu-oge:active { transform: translateX(6px) scale(0.99); }
+.menu-oge:focus-visible { outline: 3px solid var(--turkuaz); outline-offset: -3px; border-radius: 0 10px 10px 0; }
+
+/* Künye ve klavye ipucu */
+.lobi-alt { gap: 6px 18px; }
+.surum { color: rgba(244, 241, 232, 0.62); }
+.lobi-ipucu { margin: 0; display: none; align-items: center; gap: 6px; font-size: 13px; color: rgba(244, 241, 232, 0.72); }
+.lobi-ipucu kbd { font-size: 12px; padding: 0 5px; }
+@media (hover: hover) and (pointer: fine) {
+  .lobi-ipucu { display: inline-flex; }
+  .lobi-alt .arena-adi { flex: 1 0 100%; }
+}
+.menu-not { text-wrap: balance; }
+.yukleme-durumu { margin-left: 18px; }
+
+/* Büyük ekran (1600×900 ve üstü) */
+@media (min-width: 1560px) and (min-height: 860px) {
+  .lobi-menu { margin-top: 48px; max-width: 540px; }
+  .menu-oge { min-height: 56px; }
+  .menu-ad { font-size: 38px; }
+  .menu-no { font-size: 16px; }
+  .menu-not { font-size: 15.5px; }
+  .lobi-menu li:first-child .menu-ad { font-size: clamp(58px, 3.6vw, 70px); }
+  .lobi-menu li:first-child .menu-not { font-size: 17px; }
+  .lobi-menu li:nth-child(n + 4) .menu-oge { min-height: 50px; }
+  .lobi-menu li:nth-child(n + 4) .menu-ad { font-size: 26px; }
+}
+
+/* Kısa masaüstü (1280×720 vb.) */
+@media (max-height: 760px) and (min-width: 900px) {
+  .lobi-sol { padding-top: calc(28px + var(--guvenli-ust)); padding-bottom: calc(20px + var(--guvenli-alt)); }
+  .lobi-menu { margin-top: 20px; }
+  .menu-oge { min-height: 46px; padding-top: 7px; padding-bottom: 7px; }
+  .menu-ad { font-size: 28px; }
+  .menu-not { font-size: 13.5px; }
+  .lobi-menu li:first-child .menu-oge { padding-top: 11px; padding-bottom: 11px; }
+  .lobi-menu li:first-child .menu-ad { font-size: 42px; }
+  .lobi-menu li:nth-child(n + 4) .menu-ad { font-size: 21px; }
+  .lobi-alt { padding-top: 16px; }
+}
+
+/* Dikey telefon: sahne üstte, menü altta */
+@media (max-width: 899px) and (orientation: portrait) {
+  body.ekran-giris .sahne-perde {
+    background: linear-gradient(180deg, rgba(8, 19, 33, 0.45) 0%, rgba(8, 19, 33, 0) 12%, rgba(8, 19, 33, 0) 26%, rgba(8, 19, 33, 0.8) 42%, rgba(8, 19, 33, 0.96) 56%, rgba(8, 19, 33, 0.98) 100%);
+  }
+  #ekran-giris { grid-template-columns: 1fr; }
+  .lobi-sol { padding-right: calc(18px + var(--guvenli-sag)); }
+  .lobi-menu { margin-top: 12px; max-width: none; }
+  .menu-oge { grid-template-columns: 2.1em minmax(0, 1fr); min-height: 48px; padding: 7px 12px 7px 14px; }
+  .menu-ad { font-size: 25px; }
+  .menu-no { font-size: 13px; }
+  .menu-not { font-size: 13px; }
+  .lobi-menu li:first-child .menu-oge { padding-top: 11px; padding-bottom: 11px; }
+  .lobi-menu li:first-child .menu-ad { font-size: 38px; }
+  .lobi-menu li:first-child .menu-not { font-size: 14px; }
+  .lobi-menu li:nth-child(2) { margin-top: 6px; }
+  .lobi-menu li:nth-child(4) { margin-top: 8px; padding-top: 6px; }
+  .lobi-menu li:nth-child(n + 4) .menu-ad { font-size: 20px; }
+  .menu-oge.aktif, .menu-oge:active { transform: none; }
+  .lobi-alt { padding-top: 10px; }
+}
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 760px) {
+  .menu-oge { min-height: 44px; }
+  .lobi-menu li:first-child .menu-ad { font-size: 34px; }
+  .menu-ad { font-size: 23px; }
+  .lobi-menu li:nth-child(2) .menu-not, .lobi-menu li:nth-child(3) .menu-not { display: none; }
+}
+
+/* Yatay telefon: kısa ekran, menü iki sütun (Hızlı Maç tam genişlik) */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.ekran-giris .sahne-perde {
+    background: linear-gradient(90deg, rgba(8, 19, 33, 0.97) 0%, rgba(8, 19, 33, 0.92) 46%, rgba(8, 19, 33, 0.45) 58%, rgba(8, 19, 33, 0) 68%),
+      linear-gradient(180deg, rgba(8, 19, 33, 0.45) 0%, rgba(8, 19, 33, 0) 20%);
+  }
+  #ekran-giris { grid-template-columns: minmax(340px, 52%) 1fr; }
+  .lobi-sol { justify-content: flex-start; padding-right: 16px; }
+  .lobi-menu { margin-top: 10px; max-width: none; }
+  .lobi-menu ol { grid-template-columns: 1fr 1fr; column-gap: 6px; }
+  .lobi-menu li:first-child { grid-column: 1 / -1; }
+  .lobi-menu li:nth-child(2) { margin-top: 4px; }
+  .lobi-menu li:nth-child(4) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .menu-oge { grid-template-columns: 1.9em minmax(0, 1fr); min-height: 44px; padding: 5px 8px 5px 12px; align-items: center; }
+  .menu-oge::before { top: 8px; bottom: 8px; }
+  .menu-no { font-size: 12px; }
+  .menu-ad { font-size: 23px; }
+  .lobi-menu li:nth-child(n + 2) .menu-not {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lobi-menu li:first-child .menu-oge { padding-top: 6px; padding-bottom: 6px; }
+  .lobi-menu li:first-child .menu-ad { font-size: 30px; }
+  .lobi-menu li:first-child .menu-not { font-size: 12.5px; }
+  .lobi-menu li:nth-child(n + 4) .menu-ad { font-size: 18px; }
+  .lobi-menu li:nth-child(n + 4) .menu-oge { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+  .menu-oge.aktif, .menu-oge:active { transform: none; }
+  .lobi-alt { padding-top: 6px; }
+}
+
+/* Hareket azaltma: vurgu kaymaz */
+@media (prefers-reduced-motion: reduce) {
+  .menu-oge.aktif, .menu-oge:active { transform: none; }
+}
+body.hareket-azalt .menu-oge.aktif, body.hareket-azalt .menu-oge:active { transform: none; }
+
+/* Paylaşım kartı (?kart=1) değişmez: ipucu gizli */
+body.kart-modu .lobi-ipucu { display: none !important; }
+
+
+/* ======================================================================
+   2. MAÇ DIŞI EKRANLAR — görsel denetim düzeltmeleri (§9)
+   ====================================================================== */
+
+/* Odak başlığa programla taşınır (ekran okuyucu için); başlık etkileşimli değil, kutu çizilmez.
+   Düğme, bağlantı ve form öğelerinin turkuaz odak halkası değişmez. */
+.hm-adim-baslik:focus-visible, .hm-pencere-baslik:focus-visible, .mm-baslik:focus-visible,
+h2[tabindex='-1']:focus-visible, h3[tabindex='-1']:focus-visible { outline: none; }
+
+/* Hızlı Maç adım başlıkları: ortak, sol turkuaz işaretli başlık */
+.hm-adim-baslik { display: flex; align-items: center; gap: 10px; }
+.hm-adim-baslik::before { content: ''; flex: none; width: 4px; height: 0.85em; border-radius: 2px; background: var(--turkuaz); }
+
+/* Kısa adımlarda (forma) alt eylem şeridi sayfanın ortasında kalmasın: ekranın altına oturur */
+#ekran-hizli > .hm-govde { flex: 1 0 auto; }
+.hm-govde > .hm-adim-alan:not([hidden]) { flex: 1 0 auto; }
+.hm-adim-alan > .hm-alt { margin-top: auto; }
+
+/* Beşini Seç: yapışkan alt şerit tam opak (arkadaki kart yazıları düğmelerin arasından görünmesin) */
+.kadro-eylemler { background: var(--lacivert); box-shadow: 0 -10px 18px rgba(8, 19, 33, 0.85); }
+
+/* Pencere başlığı uzun olduğunda kapat düğmesi daralmasın */
+.diyalog-baslik-satir .kapat-dugme, .mm-kapat { flex: none; }
+.diyalog-baslik-satir .bolum-baslik { min-width: 0; overflow-wrap: anywhere; }
+
+/* Oyuncu ayrıntısı: dar ekranda aynı pozisyon tablosundaki çubuk sütunu gizlenir (değer zaten yazılı) */
+@media (max-width: 560px) {
+  .hm-ayni-poz .hm-cubuk-hucre, .hm-ayni-poz thead th:last-child { display: none; }
+  .hm-ayni-poz { width: 100%; }
+}
+
+/* Ayarlar penceresi: Tamam düğmesi kaydırınca da görünür (pencerenin altına yapışık) */
+#diyalog-ayarlar .diyalog-eylem {
+  position: sticky; bottom: 0; z-index: 1; margin: 0 -22px -22px; padding: 12px 22px calc(14px + var(--guvenli-alt));
+  background: linear-gradient(0deg, var(--lacivert-2) 78%, rgba(14, 26, 42, 0));
+}
+
+/* Sonuç ekranı, dar: Rövanş tam genişlik, kalanlar ikişerli; tek kalan son düğme tam genişlik.
+   (Birincil düğme ilk sırada olduğundan "tek kalan" çift sıradaki son düğmedir.) */
+@media (max-width: 700px) {
+  .sonuc-kart .sonuc-eylemler .eylem:last-child:nth-child(odd):not(.birincil) { grid-column: auto; }
+  .sonuc-kart .sonuc-eylemler .eylem.birincil ~ .eylem:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .sonuc-kart .sonuc-eylemler { gap: 6px; padding-top: 8px; }
+  .sonuc-kart .sonuc-eylemler .eylem { font-size: 15px; padding: 6px 8px; }
+}
+/* Yatay telefon: yapışkan eylem şeridi tek satır, ekranın yarısını kaplamaz */
+@media (max-height: 520px) and (orientation: landscape) {
+  .sonuc-kart .sonuc-eylemler { display: flex; flex-wrap: nowrap; gap: 6px; padding-top: 8px; padding-bottom: calc(8px + var(--guvenli-alt)); }
+  .sonuc-kart .sonuc-eylemler .eylem { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; font-size: 14px; text-align: center; line-height: 1.05; }
+}
+
+/* Dokunmatik ekranlarda dokunma hedefleri en az 44 px */
+@media (pointer: coarse), (max-width: 700px) {
+  .hm-adim { min-height: 44px; }
+  .hm-segment button, .hm-segment.kucuk button { min-height: 44px; min-width: 44px; }
+  .hm-arama input, .hm-alan select, .hm-sirala, .secim select, .hm-kalite { min-height: 44px; }
+  .hm-oyuncu-ac { min-height: 44px; }
+  .kaydirici, .secim, .anahtar { min-height: 44px; }
+  .kaydirici input[type='range'] { height: 44px; }
+  #ekran-hizli .metin-dugme, #ekran-kadro .metin-dugme, #ekran-kadro .eylem.kucuk { min-height: 44px; }
+}
+
+/* QA (PROMPT-09): dar ekranda uzun oyuncu adları "…" ile kesilmez, iki satıra iner (kadro yedekleri, takım öne çıkanları) */
+@media (max-width: 560px) {
+  .hm-oyuncu-liste .hm-ad, .hm-yedek-kimlik .hm-ad { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.15; }
+  .hm-oyuncu-liste li { align-items: center; }
+}
+/* QA (PROMPT-09): MVP kartında dar ekranda numara satırı alta iner, satır "·" ile başlamaz */
+@media (max-width: 560px) {
+  .mvp-takim .mvp-no { display: block; flex-basis: 100%; }
+  .mvp-takim .mvp-ayrac { display: none; }
+}
+/* PROMPT-10 QA: küçük yatay telefonda (≤ 700 px) forma kutuları tek sütun; adlar kutudan taşmaz */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 700px) {
+  .hm-forma-kartlar { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hm-forma-kart { grid-template-columns: 44px minmax(0, 1fr); justify-items: start; text-align: left; padding: 4px 8px 4px 4px; gap: 8px; }
+  .hm-forma-ad { font-size: 14px; }
+}
+/* PROMPT-10 QA: uzun takım lakabı (Timberwolves) sözcük ortasından bölünmez, gerekirse küçülür */.hm-tk-ad.uzun { font-size: 18px; letter-spacing: -0.01em; overflow-wrap: normal; }
+.hm-serit-ad.uzun { font-size: 10.5px; overflow-wrap: normal; }
+/* PROMPT-10 QA: atlama bağlantısı en az 44 px yüksek */
+.atla { min-height: 44px; box-sizing: border-box; }
